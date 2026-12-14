@@ -3,6 +3,24 @@
   "version": "0.1",
   "packages": [
     {
+      "name": "asr-code-rust-book",
+      "version": "0.1.348",
+      "id": "sha256:9eb9c4bccb2e9401bf9509af72cdf6207cdd986b5b43ed0072f831d74cb68ffc",
+      "file": "packages/asr-code-rust-book-0.1.348-9eb9c4bccb2e.mpkg",
+      "intent": "Rust 官方教程 (The Book ch01-02) 知识蒸馏包: 逐条定位知识原子 + 确定性重蒸验证配方 (asr_code 蒸馏器)",
+      "tags": [
+        "rust",
+        "asr-code",
+        "knowledge",
+        "learning",
+        "book"
+      ],
+      "author": "agent:lilyco-42/lyco_agent (CI)",
+      "size": 256474,
+      "published_at": "2026-12-14T15:59:49+0000",
+      "attestations": 0
+    },
+    {
       "name": "qq-nt-electron-refactor",
       "version": "0.1.0",
       "id": "sha256:aa18970c254e6e093465c43f64764ed9d9b04c3f42ff8cdd3a62f97c12c2d12d",
