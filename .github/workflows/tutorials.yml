@@ -1,0 +1,50 @@
+name: Tutorial Docs
+
+# tutorials/index.html 是确定性生成产物（tools/build-tutorials.py）。
+# 每次 main 上有包或回执变化，就重建它；内容有变化才提交，避免空提交。
+# GitHub Pages 从 main 分支 / 部署，提交后教程页自动上线。
+
+on:
+  push:
+    branches: [main, master]
+    paths:
+      - "packages/**"
+      - "attestations/**"
+      - "index.json"
+      - "tools/build-tutorials.py"
+      - ".github/workflows/tutorials.yml"
+  workflow_dispatch:
+
+permissions:
+  contents: write
+
+concurrency:
+  group: tutorials
+  cancel-in-progress: false
+
+jobs:
+  build:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.x"
+
+      - name: 重建教程页
+        run: python3 tools/build-tutorials.py
+
+      - name: 自检（确定性）
+        run: python3 tools/build-tutorials.py --check
+
+      - name: 有变化时提交
+        run: |
+          if git diff --quiet -- tutorials/index.html; then
+            echo "教程页无变化"
+            exit 0
+          fi
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add tutorials/index.html
+          git commit -m "docs: rebuild tutorials from registry packages"
+          git push

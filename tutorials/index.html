@@ -1,0 +1,371 @@
+<!DOCTYPE html>
+<html lang="zh">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>mpkg 教程文档 · 记忆包市场</title>
+<style>
+:root{--bg:#0b0b0d;--rail:#171717;--inset:#1c1c1c;--canvas:#212121;--line:#3f3f3f;--muted:#b4b4b4;--text:#ececec;--gold:#D4AF37;--gold-hi:#E6C875;--gold-lo:#9E7B2F;--iris:#ab698b;--tide:#38889f}
+*{box-sizing:border-box;margin:0}
+body{background:linear-gradient(180deg,#0c0c10 0%,#111116 48%,#09090c 100%);color:var(--text);font-family:"Noto Sans CJK SC","Inter","PingFang SC",system-ui,sans-serif;min-height:100vh}
+.layout{display:grid;grid-template-columns:280px minmax(0,1fr);max-width:1400px;margin:0 auto;gap:32px;padding:32px 24px 80px}
+aside{position:sticky;top:32px;align-self:start;max-height:calc(100vh - 64px);overflow:auto}
+aside .brand{font-size:22px;font-weight:800;letter-spacing:.04em;margin-bottom:6px}
+aside .brand span{color:var(--gold)}
+aside .sub{color:var(--muted);font-size:13px;margin-bottom:22px}
+aside nav a{display:block;color:var(--text);text-decoration:none;padding:9px 12px;border-radius:10px;font-size:14px;border:1px solid transparent}
+aside nav a:hover{background:var(--inset);border-color:var(--line)}
+aside nav a .v{color:var(--muted);font-size:12px;margin-left:6px}
+aside nav a .tags{display:block;color:var(--muted);font-size:11px;margin-top:3px;letter-spacing:.04em}
+main{min-width:0}
+header.hero{border:1px solid rgba(212,175,55,.35);border-radius:20px;padding:28px 32px;background:linear-gradient(135deg,rgba(212,175,55,.10),rgba(255,255,255,.02) 45%,rgba(171,105,139,.10));margin-bottom:28px}
+header.hero h1{font-size:30px;letter-spacing:-.01em;background:linear-gradient(180deg,#fff3d1 0%,var(--gold-hi) 38%,var(--gold) 66%,var(--gold-lo) 100%);-webkit-background-clip:text;background-clip:text;color:transparent}
+header.hero p{color:var(--muted);margin-top:10px;font-size:14px;line-height:1.7}
+article{background:rgba(28,28,28,.6);border:1px solid var(--line);border-radius:18px;padding:30px 36px;margin-bottom:26px}
+article h1{font-size:13px;letter-spacing:.18em;color:var(--gold-hi);font-weight:600;margin-bottom:6px;text-transform:uppercase}
+article h2{font-size:26px;margin:2px 0 6px}
+article .meta{color:var(--muted);font-size:12px;margin-bottom:18px;font-family:"JetBrains Mono",ui-monospace,monospace}
+article .intent{border-left:3px solid var(--gold);padding:10px 16px;background:rgba(212,175,55,.06);border-radius:0 10px 10px 0;color:var(--text);font-size:14px;line-height:1.7;margin-bottom:22px}
+article .atom{border-top:1px solid var(--line);padding-top:22px;margin-top:22px}
+article .atom .t{font-size:12px;color:var(--muted);letter-spacing:.12em;margin-bottom:10px}
+.md h1{font-size:26px;margin:18px 0 10px;color:var(--text)}.md h2{font-size:21px;margin:26px 0 10px;color:var(--gold-hi)}.md h3{font-size:17px;margin:20px 0 8px}
+.md p{line-height:1.8;color:#dcdcdc;margin:8px 0}.md ul,.md ol{margin:8px 0 8px 22px;line-height:1.8;color:#dcdcdc}.md li{margin:3px 0}
+.md blockquote{border-left:3px solid var(--iris);padding:6px 14px;color:var(--muted);margin:10px 0;background:rgba(171,105,139,.06)}
+.md code{font-family:"JetBrains Mono",ui-monospace,monospace;font-size:.88em;background:rgba(255,255,255,.07);padding:1px 6px;border-radius:6px}
+.md pre{background:#0d0d10;border:1px solid var(--line);border-radius:10px;padding:14px 16px;overflow:auto;margin:10px 0}
+.md pre code{background:none;padding:0}
+.md table{border-collapse:collapse;margin:12px 0;width:100%;font-size:14px}
+.md th,.md td{border:1px solid var(--line);padding:7px 11px;text-align:left}
+.md th{background:rgba(255,255,255,.04);color:var(--gold-hi)}
+.md a{color:var(--gold-hi)}
+.empty{color:var(--muted);padding:30px;text-align:center}
+footer{color:var(--muted);font-size:12px;margin-top:30px;line-height:1.7}
+@media (max-width:860px){.layout{grid-template-columns:1fr}aside{position:static;max-height:none}article{padding:22px 18px}}
+</style>
+</head>
+<body>
+<div class="layout">
+<aside>
+  <div class="brand">mpkg <span>教程</span></div>
+  <div class="sub">从注册表里的知识包自动生成 · 数据来自 index.json</div>
+  <nav>
+    <a href="../index.html">← 返回记忆包市场</a>
+<a href="#ai-animation-essentials-0.1.0">ai-animation-essentials<span class="v">@0.1.0</span><span class="tags">ai-animation · video · knowledge · harness</span></a>
+<a href="#asr-code-rust-book-0.1.349">asr-code-rust-book<span class="v">@0.1.349</span><span class="tags">rust · asr-code · knowledge · learning</span></a>
+<a href="#asr-code-rust-book-0.1.348">asr-code-rust-book<span class="v">@0.1.348</span><span class="tags">rust · asr-code · knowledge · learning</span></a>
+<a href="#qq-nt-electron-refactor-0.1.0">qq-nt-electron-refactor<span class="v">@0.1.0</span><span class="tags">qq · qq-nt · electron · refactor</span></a>
+<a href="#asr-code-rust-book-0.1.327">asr-code-rust-book<span class="v">@0.1.327</span><span class="tags">rust · asr-code · knowledge · learning</span></a>
+<a href="#asr-code-rust-book-0.1.320">asr-code-rust-book<span class="v">@0.1.320</span><span class="tags">rust · asr-code · knowledge · learning</span></a>
+<a href="#asr-code-rust-book-0.1.313">asr-code-rust-book<span class="v">@0.1.313</span><span class="tags">rust · asr-code · knowledge · learning</span></a>
+<a href="#asr-code-rust-book-0.1.306">asr-code-rust-book<span class="v">@0.1.306</span><span class="tags">rust · asr-code · knowledge · learning</span></a>
+<a href="#asr-code-rust-book-0.1.299">asr-code-rust-book<span class="v">@0.1.299</span><span class="tags">rust · asr-code · knowledge · learning</span></a>
+<a href="#asr-code-rust-book-0.1.292">asr-code-rust-book<span class="v">@0.1.292</span><span class="tags">rust · asr-code · knowledge · learning</span></a>
+<a href="#asr-code-rust-book-0.1.285">asr-code-rust-book<span class="v">@0.1.285</span><span class="tags">rust · asr-code · knowledge · learning</span></a>
+<a href="#asr-code-rust-book-0.1.278">asr-code-rust-book<span class="v">@0.1.278</span><span class="tags">rust · asr-code · knowledge · learning</span></a>
+<a href="#asr-code-rust-book-0.1.271">asr-code-rust-book<span class="v">@0.1.271</span><span class="tags">rust · asr-code · knowledge · learning</span></a>
+<a href="#asr-code-rust-book-0.1.264">asr-code-rust-book<span class="v">@0.1.264</span><span class="tags">rust · asr-code · knowledge · learning</span></a>
+<a href="#asr-code-rust-book-0.1.257">asr-code-rust-book<span class="v">@0.1.257</span><span class="tags">rust · asr-code · knowledge · learning</span></a>
+<a href="#asr-code-rust-book-0.1.0">asr-code-rust-book<span class="v">@0.1.0</span><span class="tags">rust · asr-code · knowledge · learning</span></a>
+<a href="#asr-code-rust-book-0.1.256">asr-code-rust-book<span class="v">@0.1.256</span><span class="tags">rust · asr-code · knowledge · learning</span></a>
+<a href="#kbv-video-distill-0.1.0">kbv-video-distill<span class="v">@0.1.0</span><span class="tags">video · kbv · ocr · asr</span></a>
+  </nav>
+</aside>
+<main>
+<header class="hero">
+  <h1>mpkg 教程文档</h1>
+  <p>这里列出注册表中带 <code>knowledge</code> / <code>learning</code> / <code>tutorial</code> 标签的记忆包，
+     内容直接取自各包内的文本原子（<code>atoms/*.md</code>），由 <code>tools/build-tutorials.py</code> 离线生成，
+     每次推送后由 GitHub Actions 自动重建。</p>
+  <p style="margin-top:8px">共 18 个知识包 · 生成于 2026-12-18</p>
+</header>
+<article id="ai-animation-essentials-0.1.0"><h1>MPKG · KNOWLEDGE</h1><h2>ai-animation-essentials <span style="color:var(--muted);font-size:16px">@0.1.0</span></h2><div class="meta">sha256:8991cadea29978f9ebbc… · 25705 B · attest 1 · 2026-12-18T19:48:52+0800</div><div class="intent">B站《AI动画教学01》知识蒸馏包：AI 动画三大能力（模型理解力『省心』/ 你的审美 / harness=环境+skill）、音频处理两种方法、作者完整制作流程；含带时间戳原文与确定性索引校验配方</div><div class="atom"><div class="t">ATOM · AI 动画三大能力与制作流程（知识原子）</div><div class="md"><h1>知识原子 · AI 动画的三大能力与制作流程</h1>
+<blockquote>
+来源：B站 [AI动画教学01] 模型/审美/音效/Harness 一次讲透 · 粉猫FAster · 2026-11-30 · 12:06
+https://www.bilibili.com/video/BV13K1QzFEHb/
+原文：<code>source/transcript.timed.txt</code>（带时间戳）与 <code>source/transcript.ai-zh.srt</code>（AI 字幕原始文件）
+</blockquote>
+<h2>总览</h2>
+<p>用 AI 做出流畅、舒服的动画，最重要的是三点能力：</p>
+<ol>
+<li><strong>模型能力</strong>（模型的理解 / 审美能力）</li>
+<li><strong>你的审美</strong></li>
+<li><strong>harness</strong>（环境 + skill）</li>
+</ol>
+<p>---</p>
+<h2>1. 模型能力：区分「实现能力」和「理解能力」</h2>
+<ul>
+<li><strong>实现能力</strong> = 代码能力：按你的指挥写出你想要的动画。</li>
+<li><strong>理解能力</strong> = 大家常说的「审美」：在尽可能少的指挥下写出你想要的动画。</li>
+<li>例：GPT-6.2 Astra 代码能力强，可以一比一复刻一个动画（原视频相当于无限详细的 markdown），但缺乏明确提示词时做不出有审美的动画；而 Opus 5.5 代码稍弱，却能从「我想要这个动画更具力量感」这类模糊描述中领悟意图。</li>
+<li>作者把这种理解能力叫 <strong>「省心」</strong>，并按它给模型排位（个人观点）：</li>
+</ul>
+<p>  - Claude（Opus）：断档领先，强烈推荐</p>
+<p>  - Gemini（4 Neon，Ultra 套餐）：约为 Opus 5.5 能力的 90%，不会有封号问题</p>
+<p>  - 国产模型：与第一梯队仍有差距，未做评价</p>
+<p>  - GPT-6.2 Astra：听话老实、实现能力强，但审美较差</p>
+<ul>
+<li>观点是多轮打磨时，模型理解力不足会大量消耗你的时间和精力。</li>
+</ul>
+<h2>2. 你的审美</h2>
+<ul>
+<li>目前 AI 动画大多「PPT 味」很重，原因多半是训练语料平均化：模型为迎合大多数用户，输出大众化、枯燥的结果。</li>
+<li>对策：做个性化微调，打破大众化。需要学习：</li>
+</ul>
+<p>  - 构图</p>
+<p>  - 配色</p>
+<p>  - 速度曲线</p>
+<p>  - 镜头元素的衔接</p>
+<ul>
+<li>审美无法用一两句话或看几幅名画学会，要在日常生活中大量积累、细心感受。</li>
+<li>好消息：随模型能力提升，你与大师的差距在缩小。</li>
+</ul>
+<h2>3. Harness = 环境 + Skill</h2>
+<blockquote>
+模型 + harness = agent。「模型之外的东西」就是 harness。
+</blockquote>
+<h3>3.1 环境（四档，按能否发挥模型代码能力排序）</h3>
+<table><thead><tr><th>档位</th><th>方式</th><th>特点</th></tr></thead><tbody><tr><td>1</td><td>纯代码（HTML/CSS/JS）</td><td>自由度最高，但产物更像网页而非视频</td></tr><tr><td>2</td><td>Hyperframes</td><td>自由度稍高，产物更偏视频</td></tr><tr><td>3</td><td>Remotion</td><td>用 React 代码实现动画，复用性强，产物偏视频</td></tr><tr><td>4</td><td>传统工具（AE / Blender / PR）</td><td>把编辑权交还给人，驾驭感最强</td></tr></tbody></table>
+<p>选择建议：</p>
+<ul>
+<li>想要一点动画感、又懒得亲手做 → Hyperframes</li>
+<li>想让 AI 发挥最大自由度 → 纯 HTML/CSS/JS</li>
+<li>动画常用同一套模板、变化不频繁 → Remotion</li>
+<li>审美远超 AI、想要更强驾驭感 → AE / PR / Blender</li>
+</ul>
+<h3>3.2 Skill = 提示词书架</h3>
+<ul>
+<li>把 skill 理解成一个「书架」，模型可自由读取，书里就是你的动画提示词。</li>
+<li>提示词可以是自己手写，也可以让模型在一轮轮修改中自己总结（作者更推荐后者）。</li>
+<li>闭环：让 AI 生成 → 用你的审美挑出不满意处 → 让它改 → 把经验沉淀成 skill → 再生成…… AI 会越来越懂你的意图。</li>
+</ul>
+<h2>4. 音频处理（LLM 听不到声音）</h2>
+<p>两种方法：</p>
+<ol>
+<li><strong>代码合成音效</strong>（借助合成器）：对画面节奏把控更好，但音色受限。</li>
+<li><strong>现成素材包 + 波形对齐</strong>：音效丰富，但模型只能靠名称和波形判断，选音与节奏把控稍差。</li>
+</ol>
+<h2>5. 作者本期视频的制作流程</h2>
+<ol>
+<li>文案：人工写 → AI 事实核查</li>
+<li>配音：人工完成</li>
+<li>配乐：按喜好选</li>
+<li><strong>SRT 字幕</strong>：AI 对口播节奏把控很差（听不到声音），要人工对齐成 SRT 时间轴，AI 通过字幕出现的时机才能准确把控节奏</li>
+<li>生成视频动画细节：先让 AI 出一版 → 逐条反馈纠正 → 沉淀为 skill → 循环</li>
+<li>添加音效</li>
+<li>在达芬奇（DaVinci Resolve）里拼接、微调、合成最终视频</li>
+</ol>
+<blockquote>
+作者说明：本片中少量部分为 AE 手搓，其余由 Opus 5.5 制作。
+</blockquote></div></div></article><article id="asr-code-rust-book-0.1.349"><h1>MPKG · KNOWLEDGE</h1><h2>asr-code-rust-book <span style="color:var(--muted);font-size:16px">@0.1.349</span></h2><div class="meta">sha256:472f0a0230461dfb5cac… · 256474 B · attest 0 · 2026-12-15T00:10:47+0000</div><div class="intent">Rust 官方教程 (The Book ch01-02) 知识蒸馏包: 逐条定位知识原子 + 确定性重蒸验证配方 (asr_code 蒸馏器)</div><div class="empty">该包没有可渲染的文本原子。</div></article><article id="asr-code-rust-book-0.1.348"><h1>MPKG · KNOWLEDGE</h1><h2>asr-code-rust-book <span style="color:var(--muted);font-size:16px">@0.1.348</span></h2><div class="meta">sha256:9eb9c4bccb2e9401bf95… · 256474 B · attest 0 · 2026-12-14T15:59:49+0000</div><div class="intent">Rust 官方教程 (The Book ch01-02) 知识蒸馏包: 逐条定位知识原子 + 确定性重蒸验证配方 (asr_code 蒸馏器)</div><div class="empty">该包没有可渲染的文本原子。</div></article><article id="qq-nt-electron-refactor-0.1.0"><h1>MPKG · KNOWLEDGE</h1><h2>qq-nt-electron-refactor <span style="color:var(--muted);font-size:16px">@0.1.0</span></h2><div class="meta">sha256:aa18970c254e6e093465… · 11923 B · attest 1 · 2026-11-28T16:21:17+0800</div><div class="intent">InfoQ《QQ NT 全新重构》访谈蒸馏知识包：原文全文 + 6 个 What/Why/How 知识原子（为何重构/时间线/三大挑战/技术选型 Electron vs 原生 Qt Flutter Webview2/NT 内核架构/Electron 内存优化到 220M），含确定性可回放索引校验配方</div><div class="atom"><div class="t">ATOM · 原文全文：QQ NT 全新重构，探寻 24 岁 QQ 大重构背后的思考（InfoQ 2023-08-11）</div><div class="md"><h1>QQ NT 全新重构：24 岁 QQ 大重构背后的思考</h1>
+<ul>
+<li>来源：InfoQ（极客邦科技），2023-08-11，作者 Tina</li>
+<li>栏目：中国卓越技术团队访谈录（2023 年第二季）</li>
+<li>受访嘉宾：王辉（QQ 技术负责人）、吴浩（QQ 前端负责人）、陈俊文（QQ 桌面端前端负责人）</li>
+<li>原文：https://www.infoq.cn/article/  「QQ NT 全新重构，探寻 24 岁 QQ 大重构背后的思考」</li>
+</ul>
+<h2>背景</h2>
+<p>QQ 第一个版本发布于 1998 年，基于 Windows 技术栈纯原生开发，安装包仅约 200K。</p>
+<p>2007 年后智能手机兴起，前端技术转向移动端；桌面端则针对 Windows/macOS/Linux</p>
+<p>组建了三支独立团队，各维护一套代码。</p>
+<h2>重构动因（技术债）</h2>
+<ul>
+<li>三端不同代码 + 老产品历史包袱 + 移动时代研发人员转型，桌面 QQ 维护成本很高。</li>
+<li>Windows 旧 UI 框架是腾讯自研 GF 框架，10 多年、文档不全，新人难以基于它开发，逐渐没人愿意用。</li>
+<li>多端功能不齐：如&quot;屏幕共享&quot;移动端、Windows 有，macOS 没有，跨端用户无法协同。</li>
+<li>目标：用一套核心代码拉平所有平台体验，提升可维护性与可扩展性。</li>
+</ul>
+<h2>重构时间线</h2>
+<ul>
+<li>2022-03：QQ NT 项目正式启动。</li>
+<li>2022-06：macOS QQ 开始内测；2022-09 正式上架 App Store。</li>
+<li>2022 年底：同步开发并上架 Linux 版，核心系统全新重写，云原生成熟度提升。</li>
+<li>2023-03 底：Windows QQ NT 内测；2023-07-初上架官网。</li>
+<li>2023-07：移动端 QQ NT 完成核心系统重写与全量升级。</li>
+<li>桌面 QQ 在 NT 版本首次支持 64 位（音视频、安全、字节码、图形库、Electron 均重新编译）。</li>
+</ul>
+<h2>最大挑战</h2>
+<ul>
+<li>业务复杂化：25 年积累的细碎历史功能，取舍最难；有&quot;QQ 节能计划&quot;评估下架。</li>
+<li>Linux 平台最复杂：发行版碎片化、缺机器/编译器/开发环境、需与国产 OS 厂商特殊合作</li>
+</ul>
+<p>  （对方寄送编译好的代码库往往要一个月）。重构后&quot;Linux 功能跟 Windows 一样多&quot;。</p>
+<ul>
+<li>外界对 Electron 内存占用的质疑带来压力。</li>
+</ul>
+<h2>技术选型</h2>
+<p>未选方案及原因：</p>
+<ul>
+<li>纯原生：桌面端人才稀缺、投入大，不想三端各一团队。</li>
+<li>Qt：国内熟练 Qt 人才非常少，团队无积累、基建基本没有。</li>
+<li>Webview2：与 Electron 本质相近但无法跨平台、未开源、无法定制优化（Teams 也未完全切）。</li>
+<li>Flutter：桌面端完善度不高、担心标准化与维护（怕成为&quot;2015 年的 React Native&quot;，Google 自用占比小）。</li>
+</ul>
+<p>选择 Electron 的理由：</p>
+<ol>
+<li>框架成熟度与 Web 技术栈标准化：上手成本低，复用现有 Web 前端基建，UI 开发效率高；</li>
+</ol>
+<p>   即便 Electron 改协议/闭源也能自行实现类似框架。</p>
+<ol>
+<li>技术经验与人才储备：团队 Web 前端积累多，QQ 频道项目已完整验证 Electron 可行性。</li>
+<li>桌面端跨平台优势。</li>
+</ol>
+<h2>QQ NT 架构</h2>
+<ul>
+<li>Electron 只是上层桌面端 UI 跨平台较薄的一层，不是全部。</li>
+<li>核心是 NT 内核（核心登录、消息系统、关系链、富媒体、长连接、数据库等），</li>
+</ul>
+<p>  完全用 C++ 实现、全平台通用，底层是完全跨平台架构。</p>
+<h2>内存优化</h2>
+<ul>
+<li>Electron 多进程架构（主进程 Node.js + 每窗口一个渲染进程与 V8 实例），上手易、管控内存难。</li>
+<li>根因更多是开发思维：前端&quot;即开即走&quot;思维需转变为客户端&quot;内存管控&quot;思维。</li>
+<li>原则：&quot;所见才占用&quot;——看到的内容才占内存，没看到/用不到场景不应占用。</li>
+<li>手段：消息收发链路数据管理、窗口/会话管理、数据本地化、按需加载；</li>
+</ul>
+<p>  缓存策略、优雅降级；V8→进程→应用全链路内存分析工具定位瓶颈；</p>
+<p>  线上监控、自动化测试、开发框架/工具/代码审查阻止性能退化。</p>
+<ul>
+<li>结果：长时间挂机平均稳定在 220M 左右，比老版本好很多。</li>
+</ul>
+<h2>未来规划</h2>
+<ul>
+<li>前端团队作为公线团队，技术栈含 H5、Electron、Cocos、小程序、WebGL、WebAssembly、WebRTC。</li>
+<li>拥抱 AI：D2C（设计稿还原）结合大模型提升代码质量与可维护性；P2C 用于无设计稿管理平台；</li>
+</ul>
+<p>  AI 辅助代码评审（把已知内存泄漏模式规则交给 AI 给建议）。</p>
+<ul>
+<li>持续打破性能目标，覆盖更多平台，提升研发效率。</li>
+</ul></div></div>
+<div class="atom"><div class="t">ATOM · 原子 1：为什么 24 岁的 QQ 必须重构</div><div class="md"><h1>原子 1：为什么 24 岁的 QQ 必须重构</h1>
+<h2>What（是什么）</h2>
+<p>桌面 QQ 在 2022 年前是一套高度分化的遗产系统：Windows/macOS/Linux 三端各由一个团队维护一套代码，Windows 端 UI 基于腾讯自研的 GF 框架（已 10 年、文档不全）。</p>
+<h2>Why（为什么必须做）</h2>
+<ul>
+<li>三端代码不统一 → 功能不齐。例如&quot;屏幕共享&quot;移动端、Windows 有，macOS 没有，跨端用户无法协同，破坏用户对 QQ 的统一认知。</li>
+<li>技术债沉重：GF 框架文档不全，新人难以基于它开发，逐渐&quot;没人愿意用&quot;，维护成本极高。</li>
+<li>组织因素：2007 年后研发力量转向移动端，桌面端人才与投入不足。</li>
+</ul>
+<h2>How（怎么做/目标）</h2>
+<p>QQ NT 的架构升级目标是：通过一套核心代码拉平所有平台体验，提升可维护性与可扩展性，让桌面 QQ 能更快迭代交互与功能。</p>
+<h2>关键事实</h2>
+<ul>
+<li>QQ 首版 1998 年，Windows 纯原生，安装包约 200K。</li>
+<li>重构项目 2022-03 正式启动。</li>
+</ul></div></div>
+<div class="atom"><div class="t">ATOM · 原子 2：QQ NT 重构时间线</div><div class="md"><h1>原子 2：QQ NT 重构时间线</h1>
+<h2>What（是什么）</h2>
+<p>QQ NT 是一次分平台、分阶段推进的全面重构，覆盖桌面三端与移动端，并重写了后台核心系统。</p>
+<h2>Why（为什么这样排期）</h2>
+<p>先做 macOS（团队规模小、迭代快，3 个月出成品），验证 Electron 方案；再同步做 Linux；</p>
+<p>2023 年集中兵力攻 Windows（用户量最大、历史包袱最重）；移动端同步重写核心系统。</p>
+<h2>How（关键节点）</h2>
+<ul>
+<li>2022-03：QQ NT 项目正式启动。</li>
+<li>2022-06：macOS QQ 内测；2022-09 上架 App Store。</li>
+<li>2022 年底：Linux 版上架各 Linux 应用市场（团队称&quot;给 Linux 用户的新年礼物&quot;）；核心系统全新重写，云原生成熟度大幅提升。</li>
+<li>2023-03 底：Windows QQ NT 内测；2023-07-初上架官网。</li>
+<li>2023-07：移动端 QQ NT 完成核心系统重写与全量升级。</li>
+<li>NT 版本桌面 QQ 首次支持 64 位：音视频、安全、字节码、图形库、Electron 均重新编译；64 位系统不再需要 32 位兼容转换的额外开销。</li>
+</ul>
+<h2>关键事实</h2>
+<ul>
+<li>至此 QQ 实现多个系统平台之间架构的统一。</li>
+<li>64 位重新编译花费了较大工作量，但避免了兼容层带来的性能下降。</li>
+</ul></div></div>
+<div class="atom"><div class="t">ATOM · 原子 3：重构中的三类硬挑战</div><div class="md"><h1>原子 3：重构中的三类硬挑战</h1>
+<h2>What（是什么）</h2>
+<p>QQ 技术团队将重构压力归为三类：复杂业务的梳理重构、工程技术债的全新重构，以及二者的相互伴随。</p>
+<h2>Why（为什么难）</h2>
+<ul>
+<li><strong>业务复杂度 &gt; 技术复杂度</strong>：25 年积累的细碎历史功能，虽然单个很小但用户量大，稍改就引发反馈；判断哪些功能不合理/无价值、如何取舍最难。团队有&quot;QQ 节能计划&quot;用严谨流程评估下架。</li>
+<li><strong>Linux 平台最复杂</strong>：发行版碎片化（含千奇百怪的版本）；缺机器/编译器/开发环境，闪退等问题难复现难解决；需与国产 OS 厂商特殊合作，对方寄送编译好的代码库前后往往要一个月，有时靠外部公司帮忙测试。</li>
+<li><strong>舆论压力</strong>：外界对 Electron 内存占用的夸大否定言论带来压力，但团队坚定选型方向并相信问题可攻克。</li>
+</ul>
+<h2>How（如何应对）</h2>
+<ul>
+<li>业务侧：用项目流程评估功能下架，而非一刀切。</li>
+<li>Linux 侧：借助外部测试、国产 OS 厂商合作获取编译环境；重构后实现&quot;Linux 功能跟 Windows 一样多&quot;。</li>
+<li>舆论侧：用实际优化数据（220M）回应，而非停留在争论。</li>
+</ul>
+<h2>关键事实</h2>
+<ul>
+<li>&quot;相比于技术的复杂度，业务上的往往需要考虑的更多，这本身就是很大的挑战。&quot;</li>
+<li>重构后 Linux 功能与 Windows 拉平。</li>
+</ul></div></div>
+<div class="atom"><div class="t">ATOM · 原子 4：为什么选 Electron 而不是原生/Qt/Webview2/Flutter</div><div class="md"><h1>原子 4：为什么选 Electron 而不是原生/Qt/Webview2/Flutter</h1>
+<h2>What（是什么）</h2>
+<p>QQ 技术团队在桌面 UI 跨平台框架上最终选择了 Electron，并公开了完整的选型排除法。</p>
+<h2>Why（为什么）</h2>
+<ul>
+<li>纯原生：桌面端原生人才稀缺、投入大，且不想三端各由一个团队分开负责。</li>
+<li>Qt：国内熟练 Qt 技术栈的人非常少；团队无积累、基建基本没有，使用反而是负向作用。</li>
+<li>Webview2：本质与 Electron 相近，但无法跨平台、不开源、无法定制优化（微软 Teams 也未完全切到 Webview2）；内存虽更优但不足以抵消上述缺陷。</li>
+<li>Flutter：桌面端完善度不高；担心标准化与维护——怕成为&quot;2015 年的 React Native&quot;，Google 自用占比小，热度一过维护不足就会变成新负债。</li>
+</ul>
+<h2>How（选择 Electron 的三条理由）</h2>
+<ol>
+<li><strong>成熟度与标准化</strong>：基于 Web 技术栈，上手/使用成本低，复用现有 Web 前端基建，UI 开发效率高；Web 标准长期发展不会有大问题。即便 Electron 改协议/闭源，也能较容易自行实现类似框架。</li>
+<li><strong>经验与人才</strong>：团队 Web 前端积累多，QQ 频道项目已完整验证 Electron 技术可行性；Qt 则缺积累、缺人才。</li>
+<li><strong>跨平台</strong>：Electron 具备桌面端跨平台优势。</li>
+</ol>
+<h2>关键事实</h2>
+<ul>
+<li>&quot;没有人真正讨厌 Electron，只是我们对 QQ、对国内 App 寄予了非常高的期盼。&quot;</li>
+<li>主流桌面应用（VS Code、Discord、Slack、Skype、WhatsApp、Figma）均采用 Electron，新应用基本首选。</li>
+</ul></div></div>
+<div class="atom"><div class="t">ATOM · 原子 5：QQ NT 架构——Electron 只是薄薄一层</div><div class="md"><h1>原子 5：QQ NT 架构——Electron 只是薄薄一层</h1>
+<h2>What（是什么）</h2>
+<p>外界常把&quot;QQ NT = Electron 重写&quot;画等号，这是误解。QQ NT 是一套分层架构：</p>
+<ul>
+<li><strong>NT 内核（核心）</strong>：核心登录、消息系统、关系链、富媒体、长连接、数据库等模块，完全用 C++ 实现，全平台通用。底层是完全跨平台的架构。</li>
+<li><strong>Electron</strong>：只是上层桌面端 UI 跨平台较薄的一层，占比很小；QQ 桌面端并非全部用 Electron 实现。</li>
+</ul>
+<h2>Why（为什么这样设计）</h2>
+<p>把最核心、最需要性能与稳定性的能力放在 C++ 内核里一次实现、全平台复用；把变化最快、迭代最频繁的 UI 层交给 Web 技术栈，获得高效率与跨平台一致性。二者解耦，内核不随 UI 框架更替而重写。</p>
+<h2>How（如何演进）</h2>
+<p>在全新框架设计下，核心系统、功能迭代和设计语言都可尽可能&quot;原子化&quot;，让 QQ 后续更好迭代功能。</p>
+<h2>关键事实</h2>
+<ul>
+<li>&quot;QQ NT 最核心的部分还是 QQ 底层通用抽象的模块，称之为 NT 内核……完全用 C++ 实现，全平台通用。&quot;</li>
+<li>桌面 QQ 的 Electron 层承担 UI 跨平台；64 位支持时需连同 Electron 框架一起重新编译。</li>
+</ul></div></div>
+<div class="atom"><div class="t">ATOM · 原子 6：Electron 内存优化——从即开即走到所见才占用</div><div class="md"><h1>原子 6：Electron 内存优化——从&quot;即开即走&quot;到&quot;所见才占用&quot;</h1>
+<h2>What（是什么）</h2>
+<p>外界质疑 Electron 内存占用高。QQ 团队用组合优化把长时间挂机内存稳定在约 220M，比老版本还低，证明内存可控。</p>
+<h2>Why（为什么）</h2>
+<ul>
+<li>Electron 多进程架构：主进程基于 Node.js，每个窗口对应一个渲染进程与 V8 实例，从框架层面&quot;上手易、管控难&quot;。</li>
+<li>根因更多是思维而非框架：前端开发者习惯&quot;即开即走&quot;的 Web 站点开发，缺乏超大客户端的内存管控经验。需从前端思维转变为客户端思维。</li>
+<li>最简单的 Electron 应用内存仅几十兆；QQ 这种超大产品才必须精打细算。</li>
+</ul>
+<h2>How（怎么做）</h2>
+<ul>
+<li><strong>核心原则</strong>：&quot;所见才占用&quot;——看到的内容才占内存，没看到、用不到的场景不应占用。</li>
+<li><strong>链路管控</strong>：消息收发链路中每条消息的数据管理、窗口/会话管理、数据本地化、按需加载。</li>
+<li><strong>定位瓶颈</strong>：V8 引擎 → 进程 → 整个应用，打通全链路多角度内存分析工具。</li>
+<li><strong>优化策略</strong>：缓存策略、按需加载、优雅降级。</li>
+<li><strong>防退化</strong>：线上监控、自动化测试、开发框架/工具建设、代码审查。</li>
+</ul>
+<h2>关键事实</h2>
+<ul>
+<li>优化后长时间挂机平均稳定在 220M 左右。</li>
+<li>&quot;内存并不是大家认为的这么不可控，但需要团队花费相当精力去探索和实践。&quot;</li>
+<li>延伸：AI 辅助代码评审——把已知内存泄漏模式规则交给 AI 给建议，为性能多加一道保障。</li>
+</ul></div></div></article><article id="asr-code-rust-book-0.1.327"><h1>MPKG · KNOWLEDGE</h1><h2>asr-code-rust-book <span style="color:var(--muted);font-size:16px">@0.1.327</span></h2><div class="meta">sha256:0ec0dba0124543af463c… · 256474 B · attest 0 · 2026-11-23T17:05:05+0000</div><div class="intent">Rust 官方教程 (The Book ch01-02) 知识蒸馏包: 逐条定位知识原子 + 确定性重蒸验证配方 (asr_code 蒸馏器)</div><div class="empty">该包没有可渲染的文本原子。</div></article><article id="asr-code-rust-book-0.1.320"><h1>MPKG · KNOWLEDGE</h1><h2>asr-code-rust-book <span style="color:var(--muted);font-size:16px">@0.1.320</span></h2><div class="meta">sha256:1758d8983bdb48a719e2… · 256473 B · attest 0 · 2026-11-16T14:30:15+0000</div><div class="intent">Rust 官方教程 (The Book ch01-02) 知识蒸馏包: 逐条定位知识原子 + 确定性重蒸验证配方 (asr_code 蒸馏器)</div><div class="empty">该包没有可渲染的文本原子。</div></article><article id="asr-code-rust-book-0.1.313"><h1>MPKG · KNOWLEDGE</h1><h2>asr-code-rust-book <span style="color:var(--muted);font-size:16px">@0.1.313</span></h2><div class="meta">sha256:cfcfa4698b304f9dab0d… · 256473 B · attest 0 · 2026-11-09T14:54:25+0000</div><div class="intent">Rust 官方教程 (The Book ch01-02) 知识蒸馏包: 逐条定位知识原子 + 确定性重蒸验证配方 (asr_code 蒸馏器)</div><div class="empty">该包没有可渲染的文本原子。</div></article><article id="asr-code-rust-book-0.1.306"><h1>MPKG · KNOWLEDGE</h1><h2>asr-code-rust-book <span style="color:var(--muted);font-size:16px">@0.1.306</span></h2><div class="meta">sha256:b89e9e05c1b9127164f0… · 256472 B · attest 0 · 2026-11-02T14:30:21+0000</div><div class="intent">Rust 官方教程 (The Book ch01-02) 知识蒸馏包: 逐条定位知识原子 + 确定性重蒸验证配方 (asr_code 蒸馏器)</div><div class="empty">该包没有可渲染的文本原子。</div></article><article id="asr-code-rust-book-0.1.299"><h1>MPKG · KNOWLEDGE</h1><h2>asr-code-rust-book <span style="color:var(--muted);font-size:16px">@0.1.299</span></h2><div class="meta">sha256:f641512e693384ca9f15… · 256473 B · attest 0 · 2026-10-26T12:04:20+0000</div><div class="intent">Rust 官方教程 (The Book ch01-02) 知识蒸馏包: 逐条定位知识原子 + 确定性重蒸验证配方 (asr_code 蒸馏器)</div><div class="empty">该包没有可渲染的文本原子。</div></article><article id="asr-code-rust-book-0.1.292"><h1>MPKG · KNOWLEDGE</h1><h2>asr-code-rust-book <span style="color:var(--muted);font-size:16px">@0.1.292</span></h2><div class="meta">sha256:b7b9849ca782d4f52d4d… · 256473 B · attest 0 · 2026-10-19T11:49:17+0000</div><div class="intent">Rust 官方教程 (The Book ch01-02) 知识蒸馏包: 逐条定位知识原子 + 确定性重蒸验证配方 (asr_code 蒸馏器)</div><div class="empty">该包没有可渲染的文本原子。</div></article><article id="asr-code-rust-book-0.1.285"><h1>MPKG · KNOWLEDGE</h1><h2>asr-code-rust-book <span style="color:var(--muted);font-size:16px">@0.1.285</span></h2><div class="meta">sha256:babde466c9615c6ae9f4… · 256473 B · attest 0 · 2026-10-12T14:08:28+0000</div><div class="intent">Rust 官方教程 (The Book ch01-02) 知识蒸馏包: 逐条定位知识原子 + 确定性重蒸验证配方 (asr_code 蒸馏器)</div><div class="empty">该包没有可渲染的文本原子。</div></article><article id="asr-code-rust-book-0.1.278"><h1>MPKG · KNOWLEDGE</h1><h2>asr-code-rust-book <span style="color:var(--muted);font-size:16px">@0.1.278</span></h2><div class="meta">sha256:c6598b286a900d36b3c6… · 256473 B · attest 0 · 2026-10-05T13:18:30+0000</div><div class="intent">Rust 官方教程 (The Book ch01-02) 知识蒸馏包: 逐条定位知识原子 + 确定性重蒸验证配方 (asr_code 蒸馏器)</div><div class="empty">该包没有可渲染的文本原子。</div></article><article id="asr-code-rust-book-0.1.271"><h1>MPKG · KNOWLEDGE</h1><h2>asr-code-rust-book <span style="color:var(--muted);font-size:16px">@0.1.271</span></h2><div class="meta">sha256:5806320012bf99accacb… · 256474 B · attest 0 · 2026-09-28T12:40:51+0000</div><div class="intent">Rust 官方教程 (The Book ch01-02) 知识蒸馏包: 逐条定位知识原子 + 确定性重蒸验证配方 (asr_code 蒸馏器)</div><div class="empty">该包没有可渲染的文本原子。</div></article><article id="asr-code-rust-book-0.1.264"><h1>MPKG · KNOWLEDGE</h1><h2>asr-code-rust-book <span style="color:var(--muted);font-size:16px">@0.1.264</span></h2><div class="meta">sha256:2ff768934d4ddd91d096… · 256473 B · attest 0 · 2026-09-21T11:42:42+0000</div><div class="intent">Rust 官方教程 (The Book ch01-02) 知识蒸馏包: 逐条定位知识原子 + 确定性重蒸验证配方 (asr_code 蒸馏器)</div><div class="empty">该包没有可渲染的文本原子。</div></article><article id="asr-code-rust-book-0.1.257"><h1>MPKG · KNOWLEDGE</h1><h2>asr-code-rust-book <span style="color:var(--muted);font-size:16px">@0.1.257</span></h2><div class="meta">sha256:29078c3c7c1408cece29… · 256474 B · attest 0 · 2026-09-14T11:29:00+0000</div><div class="intent">Rust 官方教程 (The Book ch01-02) 知识蒸馏包: 逐条定位知识原子 + 确定性重蒸验证配方 (asr_code 蒸馏器)</div><div class="empty">该包没有可渲染的文本原子。</div></article><article id="asr-code-rust-book-0.1.0"><h1>MPKG · KNOWLEDGE</h1><h2>asr-code-rust-book <span style="color:var(--muted);font-size:16px">@0.1.0</span></h2><div class="meta">sha256:681db83d8b454852e036… · 117630 B · attest 2 · 2026-09-13T15:38:46+0800</div><div class="intent">Rust 官方教程 (The Book ch01-02) 知识蒸馏包: 38 个逐条定位知识原子 + 确定性重蒸验证配方 (asr_code 蒸馏器)</div><div class="empty">该包没有可渲染的文本原子。</div></article><article id="asr-code-rust-book-0.1.256"><h1>MPKG · KNOWLEDGE</h1><h2>asr-code-rust-book <span style="color:var(--muted);font-size:16px">@0.1.256</span></h2><div class="meta">sha256:3883caf31ced7695088d… · 117356 B · attest 0 · 2026-09-13T09:19:03+0000</div><div class="intent">Rust 官方教程 (The Book ch01-02) 知识蒸馏包: 逐条定位知识原子 + 确定性重蒸验证配方 (asr_code 蒸馏器)</div><div class="empty">该包没有可渲染的文本原子。</div></article><article id="kbv-video-distill-0.1.0"><h1>MPKG · KNOWLEDGE</h1><h2>kbv-video-distill <span style="color:var(--muted);font-size:16px">@0.1.0</span></h2><div class="meta">sha256:c6fdbee7a313568193c5… · 4808 B · attest 1 · 2026-09-12T20:41:36+0800</div><div class="intent">从教程视频蒸馏可检索知识原子：ffmpeg 提音频/抽帧 + whisper ASR + tesseract OCR + 切片聚类 + 关联索引（kbv spec 六原子管线）</div><div class="atom"><div class="t">ATOM · kbv 蒸馏管线使用说明</div><div class="md"><h1>kbv 蒸馏管线使用说明</h1>
+<p>一条命令把教程视频变成可检索的知识库：</p>
+<pre><code>
+WHISPER=&lt;whisper-cli 路径&gt; MODEL=&lt;ggml 模型&gt; bash kbv-distill.sh &lt;video.mp4&gt; &lt;输出目录&gt;
+python3 kbv-index.py query &lt;输出目录&gt; &quot;cargo new&quot;   # 检索
+</code></pre>
+<ul>
+<li>六原子：提音频 → ASR → 抽帧(1fps) → OCR → 切片聚类 → 关联索引</li>
+<li>输出：kbv.json + slices/*.json（每片含时间戳 ref / 帧图 / asr / ocr / 强次关联）</li>
+<li>环境变量：WHISPER（whisper-cli 路径）、MODEL（ggml 模型）、OCR_LANG（默认 eng）</li>
+<li>验收标准：查询术语返回精确切片（帧图 + 文字 + <code>#t=</code> 引用）</li>
+<li>完整 spec：lystack 仓 spec/kbv-v0.md</li>
+</ul></div></div></article>
+<footer>mpkg-registry · 本页是确定性生成产物，请勿手改；修改包内容后重新生成即可。</footer>
+</main>
+</div>
+</body>
+</html>
