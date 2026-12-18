@@ -1,0 +1,11 @@
+{
+  "id": "sha256:8991cadea29978f9ebbc970793391ed0152c5cce72ad083efda03005e55b85f1",
+  "name": "ai-animation-essentials",
+  "ok": true,
+  "replayed_at": "2026-12-18T19:49:44+0800",
+  "host_os": "Linux-7.3.9-2-cachyos-x86_64-with-glibc2.44",
+  "python": "3.14.10",
+  "shell": "/usr/bin/bash",
+  "steps": 1,
+  "verify": 1
+}
