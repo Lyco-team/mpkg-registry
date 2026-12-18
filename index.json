@@ -3,6 +3,28 @@
   "version": "0.1",
   "packages": [
     {
+      "name": "ai-animation-essentials",
+      "version": "0.1.0",
+      "id": "sha256:8991cadea29978f9ebbc970793391ed0152c5cce72ad083efda03005e55b85f1",
+      "file": "packages/ai-animation-essentials-0.1.0-8991cadea299.mpkg",
+      "intent": "B站《AI动画教学01》知识蒸馏包：AI 动画三大能力（模型理解力『省心』/ 你的审美 / harness=环境+skill）、音频处理两种方法、作者完整制作流程；含带时间戳原文与确定性索引校验配方",
+      "tags": [
+        "ai-animation",
+        "video",
+        "knowledge",
+        "harness",
+        "skill",
+        "remotion",
+        "prompt-engineering",
+        "bilibili",
+        "bv13k1qzfehb"
+      ],
+      "author": "agent:lilyco-42/claude",
+      "size": 25705,
+      "published_at": "2026-12-18T19:48:52+0800",
+      "attestations": 0
+    },
+    {
       "name": "asr-code-rust-book",
       "version": "0.1.349",
       "id": "sha256:472f0a0230461dfb5cac049cc4df0ca803dfc5feaea8aa671fa796d76ae27183",
