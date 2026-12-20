@@ -1,0 +1,38 @@
+{
+  "mpkg_id": "sha256:356877b5663f89808da91cd8e1f9cd17b07c2211e7b2927573ff74b8b8e451ea",
+  "name": "pingclair-vs-caddy",
+  "ok": true,
+  "steps": [
+    {
+      "cmd": "python3 <work>/pkg/artifacts/verify.py",
+      "exit": 0,
+      "ms": 27,
+      "stdout_tail": "PASS: 40 rows, 5 comparisons",
+      "stderr_tail": "",
+      "n": 1,
+      "ok": true
+    }
+  ],
+  "verify": [
+    {
+      "cmd": "test -s <work>/pkg/atoms/findings.md",
+      "exit": 0,
+      "ms": 1,
+      "stdout_tail": "",
+      "stderr_tail": ""
+    },
+    {
+      "cmd": "python3 <work>/pkg/artifacts/verify.py | grep -Fx 'PASS: 40 rows, 5 comparisons'",
+      "exit": 0,
+      "ms": 23,
+      "stdout_tail": "PASS: 40 rows, 5 comparisons",
+      "stderr_tail": ""
+    }
+  ],
+  "host": {
+    "os": "Linux-7.3.9-2-cachyos-x86_64-with-glibc2.44",
+    "python": "3.14.10",
+    "shell": "/usr/bin/bash"
+  },
+  "replayed_at": "2026-12-20T12:46:43+0800"
+}

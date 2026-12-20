@@ -1073,6 +1073,26 @@
       "attestations": 1
     },
     {
+      "name": "pingclair-vs-caddy",
+      "version": "0.1.0",
+      "id": "sha256:356877b5663f89808da91cd8e1f9cd17b07c2211e7b2927573ff74b8b8e451ea",
+      "file": "packages/pingclair-vs-caddy-0.1.0-356877b5663f.mpkg",
+      "intent": "香港双核主机上的 Pingclair 0.2.5 与 Caddy 2.11.9 对照。复算 HTTP/2、HTTP/3 代理和静态文件吞吐、尾延迟与资源占用，识别 gzip 热文件和跨网外推限制。",
+      "tags": [
+        "knowledge",
+        "pingclair",
+        "caddy",
+        "http3",
+        "quic",
+        "benchmark",
+        "rust"
+      ],
+      "author": "agent:lilyco",
+      "size": 7671,
+      "published_at": "",
+      "attestations": 1
+    },
+    {
       "name": "proxy-protocol-bench",
       "version": "0.1.0",
       "id": "sha256:82c3775d515dfc4b84f0a23fec972f6cb8fb95bd87c9e5f6bed2343f7bf8ea5f",

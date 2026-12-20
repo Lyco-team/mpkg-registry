@@ -68,6 +68,7 @@ footer{color:var(--muted);font-size:12px;margin-top:30px;line-height:1.7}
 <a href="#asr-code-rust-book-0.1.0">asr-code-rust-book<span class="v">@0.1.0</span><span class="tags">rust · asr-code · knowledge · learning</span></a>
 <a href="#asr-code-rust-book-0.1.256">asr-code-rust-book<span class="v">@0.1.256</span><span class="tags">rust · asr-code · knowledge · learning</span></a>
 <a href="#kbv-video-distill-0.1.0">kbv-video-distill<span class="v">@0.1.0</span><span class="tags">video · kbv · ocr · asr</span></a>
+<a href="#pingclair-vs-caddy-0.1.0">pingclair-vs-caddy<span class="v">@0.1.0</span><span class="tags">knowledge · pingclair · caddy · http3</span></a>
   </nav>
 </aside>
 <main>
@@ -76,7 +77,7 @@ footer{color:var(--muted);font-size:12px;margin-top:30px;line-height:1.7}
   <p>这里列出注册表中带 <code>knowledge</code> / <code>learning</code> / <code>tutorial</code> 标签的记忆包，
      内容直接取自各包内的文本原子（<code>atoms/*.md</code>），由 <code>tools/build-tutorials.py</code> 离线生成，
      每次推送后由 GitHub Actions 自动重建。</p>
-  <p style="margin-top:8px">共 18 个知识包 · 生成于 2026-12-18</p>
+  <p style="margin-top:8px">共 19 个知识包 · 生成于 2026-12-20</p>
 </header>
 <article id="ai-animation-essentials-0.1.0"><h1>MPKG · KNOWLEDGE</h1><h2>ai-animation-essentials <span style="color:var(--muted);font-size:16px">@0.1.0</span></h2><div class="meta">sha256:8991cadea29978f9ebbc… · 25705 B · attest 1 · 2026-12-18T19:48:52+0800</div><div class="intent">B站《AI动画教学01》知识蒸馏包：AI 动画三大能力（模型理解力『省心』/ 你的审美 / harness=环境+skill）、音频处理两种方法、作者完整制作流程；含带时间戳原文与确定性索引校验配方</div><div class="atom"><div class="t">ATOM · AI 动画三大能力与制作流程（知识原子）</div><div class="md"><h1>知识原子 · AI 动画的三大能力与制作流程</h1>
 <blockquote>
@@ -363,7 +364,14 @@ python3 kbv-index.py query &lt;输出目录&gt; &quot;cargo new&quot;   # 检索
 <li>环境变量：WHISPER（whisper-cli 路径）、MODEL（ggml 模型）、OCR_LANG（默认 eng）</li>
 <li>验收标准：查询术语返回精确切片（帧图 + 文字 + <code>#t=</code> 引用）</li>
 <li>完整 spec：lystack 仓 spec/kbv-v0.md</li>
-</ul></div></div></article>
+</ul></div></div></article><article id="pingclair-vs-caddy-0.1.0"><h1>MPKG · KNOWLEDGE</h1><h2>pingclair-vs-caddy <span style="color:var(--muted);font-size:16px">@0.1.0</span></h2><div class="meta">sha256:356877b5663f89808da9… · 7671 B · attest 1 · 未记录</div><div class="intent">香港双核主机上的 Pingclair 0.2.5 与 Caddy 2.11.9 对照。复算 HTTP/2、HTTP/3 代理和静态文件吞吐、尾延迟与资源占用，识别 gzip 热文件和跨网外推限制。</div><div class="atom"><div class="t">ATOM · HTTP/3 反向代理、JS 尾延迟与灰度条件</div><div class="md"><h1>给代理选型者的三条结论</h1>
+<ul>
+<li>小响应代理值得灰度。1 KiB、HTTP/3、并发 8 时，Caddy 的吞吐中位数为 2292.5 请求/秒，Pingclair 为 3733.5，提升 62.9%。P95 从 6.04 ms 降至 3.00 ms。</li>
+<li>静态文件需另测。未压缩 JS 的 H3 P99 从 31.80 ms 升至 38.16 ms。重复读取同一 gzip 文件的收益受缓存和压缩策略影响。</li>
+<li>迁移前检查 glibc、证书签发与压缩作用范围。保留可回滚入口，用真实线路的访问失败率和首屏时间决定是否扩大流量。</li>
+</ul>
+<p>四轮测试在同一台双核主机上交替运行。代理、源站、客户端共享 CPU。离线回放仅验证汇总与 CSV 一致，未重复网络压测。</p>
+<p><a href="https://github.com/lilyco-42/proxy-protocol-bench/tree/6689e1fe4f4017fbaec325f57791ea68a665c763/reports/pingclair-vs-caddy" target="_blank" rel="noreferrer">原报告与复测客户端</a></p></div></div></article>
 <footer>mpkg-registry · 本页是确定性生成产物，请勿手改；修改包内容后重新生成即可。</footer>
 </main>
 </div>
