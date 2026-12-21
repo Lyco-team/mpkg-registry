@@ -3,6 +3,24 @@
   "version": "0.1",
   "packages": [
     {
+      "name": "asr-code-rust-book",
+      "version": "0.1.355",
+      "id": "sha256:312d91780ee8eeee009eee8b26693fa2883ff35e98f1157561e1d06b5e4416e0",
+      "file": "packages/asr-code-rust-book-0.1.355-312d91780ee8.mpkg",
+      "intent": "Rust 官方教程 (The Book ch01-02) 知识蒸馏包: 逐条定位知识原子 + 确定性重蒸验证配方 (asr_code 蒸馏器)",
+      "tags": [
+        "rust",
+        "asr-code",
+        "knowledge",
+        "learning",
+        "book"
+      ],
+      "author": "agent:lilyco-42/lyco_agent (CI)",
+      "size": 256473,
+      "published_at": "2026-12-21T13:59:01+0000",
+      "attestations": 0
+    },
+    {
       "name": "ai-animation-essentials",
       "version": "0.1.0",
       "id": "sha256:8991cadea29978f9ebbc970793391ed0152c5cce72ad083efda03005e55b85f1",
